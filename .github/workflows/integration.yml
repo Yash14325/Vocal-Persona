@@ -1,0 +1,21 @@
+name: Local model integration
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  models:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: choco install ffmpeg -y
+      - run: python -m pip install -r backend/requirements.txt
+      - run: python backend/scripts/download_models.py
+      - run: python -m pytest tests -m integration
+        working-directory: backend
+        env:
+          TEST_WHISPER: '1'
+          LOCAL_ONLY: 'true'

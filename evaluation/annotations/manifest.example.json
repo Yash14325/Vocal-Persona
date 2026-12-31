@@ -1,0 +1,18 @@
+[
+  {
+    "recording_id": "",
+    "speaker_id": "",
+    "consent": false,
+    "split": "tuning",
+    "annotation": "annotation.json",
+    "reports": {
+      "baseline": [
+        "before.json"
+      ],
+      "candidate": [
+        "after-1.json",
+        "after-2.json"
+      ]
+    }
+  }
+]
